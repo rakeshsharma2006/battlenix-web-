@@ -235,3 +235,113 @@ export async function fetchPublicTournamentMatches(
     return [];
   }
 }
+
+export type PublicInviteInviter = {
+  _id: string;
+  username: string;
+  avatar?: string | null;
+};
+
+export type PublicInviteMatch = {
+  _id: string;
+  title: string;
+  game: string;
+  mode: string;
+  entryFee: number;
+  startTime?: string | null;
+  maxPlayers: number;
+  playersCount: number;
+};
+
+export type PublicInviteData = {
+  _id: string;
+  token: string;
+  inviteCode?: string;
+  inviteLink?: string;
+  inviteUrl?: string;
+  paymentMode: string;
+  paymentStatus: string;
+  paidAmount?: number;
+  slotIndex: number;
+  invitedBy: PublicInviteInviter;
+  isFree: boolean;
+  isOwnerPaid: boolean;
+  isOwnerPaymentPending: boolean;
+  isPaymentRequired: boolean;
+  feeToPay: number;
+  remainingSlots: number;
+  match: PublicInviteMatch;
+};
+
+export type PublicInviteResponse = {
+  invite: PublicInviteData | null;
+  status: number;
+  error: string | null;
+};
+
+export async function fetchPublicInviteDetails(
+  tokenOrCode: string
+): Promise<PublicInviteResponse> {
+  const clean = (tokenOrCode || "").trim();
+  if (!clean) {
+    return { invite: null, status: 400, error: "Invalid invitation link or code" };
+  }
+
+  const baseUrl = getApiBaseUrl();
+  const endpoint = `${baseUrl}/matches/invite/${encodeURIComponent(clean)}`;
+
+  try {
+    const res = await fetch(endpoint, {
+      cache: "no-store",
+      headers: {
+        Accept: "application/json",
+      },
+    });
+
+    if (res.status === 404) {
+      return { invite: null, status: 404, error: "Invitation not found or already used." };
+    }
+    if (res.status === 410) {
+      return { invite: null, status: 410, error: "This invitation link has expired." };
+    }
+    if (res.status === 409) {
+      const data = await res.json().catch(() => ({}));
+      return {
+        invite: null,
+        status: 409,
+        error: data.message || "This match or slot is no longer available to join.",
+      };
+    }
+
+    if (!res.ok) {
+      return {
+        invite: null,
+        status: res.status,
+        error: `Server responded with status ${res.status}`,
+      };
+    }
+
+    const data = await res.json();
+    if (data && data.invite) {
+      return {
+        invite: data.invite,
+        status: 200,
+        error: null,
+      };
+    }
+
+    return {
+      invite: null,
+      status: 500,
+      error: "Unexpected response structure from server",
+    };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Network error";
+    return {
+      invite: null,
+      status: 0,
+      error: message,
+    };
+  }
+}
+
