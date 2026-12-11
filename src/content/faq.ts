@@ -27,7 +27,7 @@ export const faqCategories: FAQCategory[] = [
       { question: "How do I create a team?", answer: "Use the team controls in the app and follow the prompts shown there." },
       { question: "How do I join a team?", answer: "Use the available team search, invite, or join-request options in the app." },
       { question: "Who can register a team for a tournament?", answer: "The registration controls and event rules shown in the app determine who can submit a team." },
-      { question: "How does Team Leader registration work?", answer: "The team leader should review the tournament's registration details in the app. Roster and payment steps can vary by event." },
+      { question: "How does Team Leader registration work?", answer: "The team leader should review the tournament's registration details in the app. Paid-entry registration is currently unavailable; follow the in-app roster steps for free events." },
     ],
   },
   {
@@ -45,12 +45,13 @@ export const faqCategories: FAQCategory[] = [
   },
   {
     id: "payments",
-    title: "Payments",
+    title: "Payments & Past Transactions",
     items: [
-      { question: "How do I pay tournament entry fees?", answer: "If an entry fee applies, use the payment flow provided in the app and check the event details before confirming." },
-      { question: "What happens if payment fails?", answer: "Check the payment status in the app. If the status does not resolve, use the support options available in the app or Contact page." },
-      { question: "How are payment confirmations handled?", answer: "Use the transaction status displayed in the app as the source for your registration. Contact support if it appears inconsistent." },
-      { question: "What happens to a cancelled tournament?", answer: "See the Refund & Cancellation Policy and the event notices in the app; treatment depends on the event and payment status." },
+      { question: "Can I pay a tournament entry fee or buy coins?", answer: "No. Paid-entry registration and coin purchases are currently unavailable. Do not send payment for a new paid entry or coin purchase." },
+      { question: "What happens if a past payment failed?", answer: "Check its status in the app and contact support if it remains unresolved. Eligible refunds for failed registration or duplicate payment are returned in full to the original payment method within 7 working days." },
+      { question: "How are past payment confirmations handled?", answer: "Use the transaction status displayed in the app. Contact support if it appears inconsistent." },
+      { question: "What happens to a cancelled paid match?", answer: "A cancelled paid match receives a full refund to the original payment method. See the Refund & Cancellation Policy for past transactions." },
+      { question: "Can I withdraw an existing wallet balance?", answer: "Existing eligible balances can still be withdrawn in the app. The minimum request is 100 coins, paid to your UPI ID within 3 working days." },
     ],
   },
   {

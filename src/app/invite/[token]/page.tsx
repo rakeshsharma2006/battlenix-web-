@@ -14,7 +14,7 @@ import {
 import { Container } from "@/components/ui/Container";
 import { fetchPublicInviteDetails } from "@/lib/api";
 import { PLAY_STORE_URL, SITE_URL } from "@/lib/constants";
-import { formatCurrencyINR, normalizeGameLabel } from "@/lib/tournaments";
+import { normalizeGameLabel } from "@/lib/tournaments";
 import { InviteActionButtons } from "@/components/invite/InviteActionButtons";
 
 type InvitePageProps = {
@@ -112,6 +112,7 @@ export default async function InviteFallbackPage({ params }: InvitePageProps) {
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download BattleNix on Google Play</span>
               </a>
+              <p className="text-center text-xs font-semibold text-gray-300">18+ only</p>
 
               <Link
                 href="/"
@@ -131,21 +132,13 @@ export default async function InviteFallbackPage({ params }: InvitePageProps) {
   const match = invite.match;
   const gameLabel = normalizeGameLabel(match?.game || "");
   const isFree = invite.isFree;
-  const isOwnerPaid = invite.isOwnerPaid;
-  const feeToPay = invite.feeToPay;
-
-
   const feeBadge = isFree ? (
     <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-950/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-400">
       <Sparkles className="h-3 w-3" /> Free Entry
     </span>
-  ) : isOwnerPaid ? (
-    <span className="inline-flex items-center gap-1 rounded-full border border-blue-500/40 bg-blue-950/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-400">
-      <Sparkles className="h-3 w-3" /> Paid by Leader
-    </span>
   ) : (
     <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-950/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
-      Entry: {formatCurrencyINR(feeToPay)}
+      <AlertCircle className="h-3 w-3" /> Paid entry unavailable
     </span>
   );
 
@@ -248,6 +241,7 @@ export default async function InviteFallbackPage({ params }: InvitePageProps) {
                 <span>Get App on Play Store</span>
                 <ArrowRight className="h-3 w-3" />
               </a>
+              <span className="text-xs font-semibold text-gray-300">18+ only</span>
             </div>
           </div>
 
@@ -279,7 +273,7 @@ export default async function InviteFallbackPage({ params }: InvitePageProps) {
                 </span>
                 <span>
                   After installation, open this link again or enter code{" "}
-                  <strong className="font-mono text-white">{invite.inviteCode || token.substring(0, 8)}</strong> inside the app to join your squad!
+                  <strong className="font-mono text-white">{invite.inviteCode || token.substring(0, 8)}</strong> inside the app to view the invitation and follow the available steps.
                 </span>
               </li>
             </ol>

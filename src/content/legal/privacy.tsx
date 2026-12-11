@@ -1,9 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LegalCallout } from "@/components/legal/LegalCallout";
-import { SITE_CONFIG, getConfigValue } from "@/lib/site-config";
-
-// Draft content — must be reviewed by qualified legal counsel before launch.
 
 export const privacyContent = {
   title: "Privacy Policy",
@@ -95,10 +92,13 @@ export const privacyContent = {
           <p>
             BattleNix may process payment and transaction metadata required for tournament entry,
             wallet activity, or related platform operations. This may include transaction status,
-            payment method type, amount, order references, and payout or refund-related metadata.
+            payment method type, amount, order references, provider transaction IDs, submitted UTR,
+            and payout or refund-related metadata.
           </p>
           <p>
-            Payment credential handling depends on the payment flow and provider. Review the information presented during payment for provider-specific details.
+            BattleNix stores payment records including order and transaction references, amount,
+            currency, purpose, status, submitted UTR, and payment-provider response or checkout
+            metadata. We also store the UPI ID supplied for a withdrawal with that payout request.
           </p>
         </>
       ),
@@ -173,7 +173,8 @@ export const privacyContent = {
         <>
           <p>
             BattleNix may share information internally with teams, tournament systems, support
-              Read the Account Deletion page
+            and service providers that help operate the platform. Tournament details and results
+            may be visible to other participants as described in the app.
           </p>
           <p>
             We may also share information with third parties where required for legal compliance,
@@ -187,9 +188,7 @@ export const privacyContent = {
       id: "payment-providers",
       title: "12. Payment Providers",
       content: (
-        <p>
-          Payments may be processed by a third-party provider selected for the payment flow. Provider information and terms should be reviewed in the payment experience. BattleNix does not state here that it stores or does not store payment credentials.
-        </p>
+        <p>ZapUPI processes payment orders for BattleNix. BattleNix stores the transaction and payment metadata described above and the UPI ID you submit for withdrawals. We do not store your payment-app password or authentication credentials.</p>
       ),
     },
     {
@@ -214,9 +213,7 @@ export const privacyContent = {
       id: "data-retention",
       title: "15. Data Retention",
       content: (
-        <p>
-          Data retention depends on its purpose and applicable operational, security, and legal requirements. No specific retention duration is stated here; current details require owner and legal review.
-        </p>
+        <p>We retain account data while your account is active. After account deletion, we remove or anonymize personal account data within 90 days, except records we must keep to meet legal obligations or to address security, fraud, payment, accounting, or dispute matters.</p>
       ),
     },
     {
@@ -224,7 +221,7 @@ export const privacyContent = {
       title: "16. Account Deletion",
       content: (
         <>
-          <p>See the Account Deletion page for current static instructions and information about verification and possible record retention.</p>
+          <p>To request deletion, use the account-controlled support steps on the Account Deletion page. We may verify that the request comes from the account holder.</p>
           <Link href="/delete-account" className="text-white underline decoration-[#e5484d] underline-offset-4">Read the Account Deletion page</Link>
         </>
       ),
@@ -233,9 +230,7 @@ export const privacyContent = {
       id: "childrens-privacy",
       title: "17. Children’s Privacy",
       content: (
-        <p>
-          Age requirements and rules for younger users: {getConfigValue(SITE_CONFIG.eligibility, "[AGE POLICY]", "require owner and legal confirmation")}.
-        </p>
+        <p>BattleNix is for people aged 18 or older only. If we learn that an account belongs to someone under 18, we will close the account and delete its personal data, except records we are legally required to retain.</p>
       ),
     },
     {
@@ -243,11 +238,16 @@ export const privacyContent = {
       title: "18. Third-Party Services",
       content: (
         <>
-          <p>BattleNix may rely on third-party services for platform operations. The production provider list must be confirmed before publication.</p>
+          <p>BattleNix uses the following services to operate the app and website:</p>
           <ul className="list-disc space-y-2 pl-5">
-            <li>Push notifications: {getConfigValue(SITE_CONFIG.pushProvider, "[PUSH PROVIDER]", "provider not specified")}</li>
-            <li>Hosting: {getConfigValue(SITE_CONFIG.hostingProvider, "[HOSTING PROVIDER]", "provider not specified")}</li>
-            <li>Analytics and troubleshooting: {getConfigValue(SITE_CONFIG.analyticsProvider, "[ANALYTICS PROVIDER]", "provider not specified")}</li>
+            <li>Website hosting: Vercel; backend hosting: AWS Lightsail.</li>
+            <li>Database: MongoDB Atlas.</li>
+            <li>Authentication: BattleNix account authentication and Google Sign-In.</li>
+            <li>Push notifications: Firebase Cloud Messaging.</li>
+            <li>Password-reset email: Resend.</li>
+            <li>Payment processing: ZapUPI.</li>
+            <li>Image uploads: Cloudinary when configured; otherwise images are stored on the BattleNix server.</li>
+            <li>We do not currently configure a separate analytics or crash-reporting provider in the app or backend code.</li>
           </ul>
           <p>BGMI and Free Fire are third-party games and are not owned by BattleNix.</p>
         </>
@@ -257,7 +257,7 @@ export const privacyContent = {
       id: "user-requests",
       title: "19. User Requests",
       content: (
-        <p>Users may submit privacy or account requests through the support options available in the app. BattleNix may request verification to help protect account information.</p>
+        <p>You may withdraw consent for future processing by contacting us; withdrawal does not affect processing that occurred before withdrawal and may limit features that need the information. You may request access to, correction of, or deletion of your personal data through in-app support or by emailing battlenix2025@gmail.com. We may verify your identity before acting on a request.</p>
       ),
     },
     {
@@ -272,7 +272,7 @@ export const privacyContent = {
       title: "21. Contact",
       content: (
         <>
-          <p>For privacy questions, use {getConfigValue(SITE_CONFIG.privacyEmail, "[PRIVACY EMAIL]", "in-app support")} or the public Contact page.</p>
+          <p>For privacy questions, email battlenix2025@gmail.com or use in-app support. You may also contact our Grievance Officer, Arjun, at battlenix2025@gmail.com.</p>
           <LegalCallout title="Note" tone="info">Do not include passwords, OTPs, or other login secrets in support messages.</LegalCallout>
         </>
       ),

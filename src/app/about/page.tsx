@@ -43,6 +43,7 @@ export default function AboutPage() {
             <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="min-h-11 text-white underline decoration-[#e5484d] underline-offset-4">
               Google Play
             </a>
+            <span className="text-xs font-semibold text-zinc-300">18+ only</span>
           </div>
 
           <p className="mt-8 border-t border-[#26262c] pt-5 text-sm leading-7 text-[#a1a1aa]">

@@ -116,6 +116,7 @@ export function MobileMenu() {
             <FaGooglePlay aria-hidden="true" className="mr-2 h-4 w-4" />
             Download App
           </Link>
+          <p className="mobile-menu-item text-center text-xs font-semibold text-zinc-300">18+ only</p>
         </nav>
       </div>
     </div>

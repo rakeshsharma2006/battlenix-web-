@@ -3,8 +3,6 @@ import type { ReactNode } from "react";
 import { LegalCallout } from "@/components/legal/LegalCallout";
 import { DeleteRequestSlot } from "@/components/legal/DeleteRequestSlot";
 
-// Draft content — must be reviewed by qualified legal counsel before launch.
-
 export const deleteAccountContent = {
   title: "Delete Account",
   description:
@@ -16,8 +14,8 @@ export const deleteAccountContent = {
       content: (
         <>
           <p>
-            BattleNix supports account deletion requests where the platform provides a deletion flow or
-            when a user requests support through the app or the published support channels.
+            You can request deletion through the authenticated in-app support flow. The request is
+            verified against your signed-in account before it is processed.
           </p>
           <p>
             Account deletion is designed to permanently remove the account from active platform use,
@@ -32,7 +30,7 @@ export const deleteAccountContent = {
       content: (
         <>
           <p>
-            If deletion is available for your account, profile and account information may be removed or anonymized. The exact fields and handling depend on the implemented account process and applicable requirements.
+            We remove or anonymize personal account data within 90 days after verifying your request, except records we must keep for legal compliance or security, fraud, payment, accounting, or dispute matters.
           </p>
         </>
       ),
@@ -47,10 +45,6 @@ export const deleteAccountContent = {
             fraud prevention, payment investigation, account integrity, or accounting and dispute
             handling. This retention may apply even after an account is deleted.
           </p>
-          <p>
-            Retention decisions depend on the data category, platform needs, and applicable legal or
-            support obligations.
-          </p>
         </>
       ),
     },
@@ -60,7 +54,7 @@ export const deleteAccountContent = {
       content: (
         <>
           <p>
-            Active tournament participation, wallet balances, pending withdrawals, or team ownership can affect whether an account request can proceed. Review the applicable event information and use the support options in the app for account-specific guidance.
+            Before requesting deletion, withdraw any existing wallet balance and check pending transactions or active tournament participation. Contact support if you need help with an unresolved balance or event.
           </p>
           <ul className="list-disc space-y-2 pl-5">
             <li>Review any wallet balance or pending transaction</li>
@@ -89,7 +83,7 @@ export const deleteAccountContent = {
       title: "6. How to Request Deletion",
       content: (
         <>
-          <p>Use the account deletion instructions and support option available in the BattleNix app.</p>
+          <p>In the app, open <strong>You → Help &amp; Support → + (Create Ticket)</strong>. Select <strong>Account Issue</strong>, enter a subject and describe that you are requesting account deletion, then submit the ticket while signed in. BattleNix may ask you to verify the request through the same account.</p>
           <DeleteRequestSlot />
           <div className="mt-3">
             <Link href="/contact" className="text-white underline decoration-[#e5484d] underline-offset-4">
@@ -105,9 +99,7 @@ export const deleteAccountContent = {
       content: (
         <>
           <p>
-            Once a request is reviewed, the platform may process the deletion request, restrict the
-            account, or require additional verification before completion. There is no guaranteed
-            timeline stated in these pages for account deletion processing.
+            We complete verified deletion requests within 90 days. Some records may be retained where legally required; see the Privacy Policy for details.
           </p>
         </>
       ),

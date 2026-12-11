@@ -462,6 +462,7 @@ export default async function MatchDetailPage({ params }: MatchPageProps) {
                 >
                   Download BattleNix
                 </a>
+                <p className="text-center text-xs font-semibold text-zinc-300">18+ only</p>
               </div>
             </div>
           </div>

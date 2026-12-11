@@ -41,7 +41,7 @@ export default function HomePage() {
       <Hero />
       <section aria-label="Platform highlights" className="border-y border-[#26262c]">
         <RevealGroup className="mx-auto grid w-full max-w-7xl px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-          {["Competitive Tournaments", "Real-Time Results", "Team-Based Events", "Secure Payment Flow"].map((label) => <StatsCard key={label} label={label} />)}
+          {["Competitive Tournaments", "Real-Time Results", "Team-Based Events", "Wallet & Past Transactions"].map((label) => <StatsCard key={label} label={label} />)}
         </RevealGroup>
       </section>
       <HowItWorks />

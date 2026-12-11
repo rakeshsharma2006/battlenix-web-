@@ -36,7 +36,7 @@ export function Navbar() {
 
         <DesktopNavItems />
 
-        <div className="ml-auto hidden items-center md:flex">
+        <div className="ml-auto hidden flex-col items-center md:flex">
           <Button
             href={PLAY_STORE_URL}
             target="_blank"
@@ -46,9 +46,10 @@ export function Navbar() {
             <FaGooglePlay aria-hidden="true" className="h-4 w-4" />
             Download App
           </Button>
+          <span className="mt-1 text-[10px] font-semibold text-zinc-300">18+ only</span>
         </div>
 
-        <div className="ml-auto md:hidden">
+        <div className="ml-auto flex flex-col items-center md:hidden">
           <Button
             href={PLAY_STORE_URL}
             target="_blank"
@@ -58,6 +59,7 @@ export function Navbar() {
             <FaGooglePlay aria-hidden="true" className="h-3.5 w-3.5" />
             Download
           </Button>
+          <span className="mt-0.5 text-[9px] font-semibold text-zinc-300">18+ only</span>
         </div>
 
         <MobileMenu />

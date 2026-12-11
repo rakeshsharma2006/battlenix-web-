@@ -8,7 +8,7 @@ import { fetchPublicTournaments } from "@/lib/api";
 export const metadata = createPageMetadata({
   title: "Live Esports Tournaments",
   description:
-    "Discover live BGMI and Free Fire esports tournaments on BattleNix. View format, entry fees, prize pools, and register through the BattleNix app.",
+    "Discover BGMI and Free Fire tournaments on BattleNix. Browse formats, prize pools, stages, and match results. Paid-entry registration is currently unavailable.",
   path: "/tournaments",
 });
 
@@ -42,7 +42,7 @@ export default async function TournamentsPage() {
         <PageHeader
           eyebrow="Esports Arena"
           title="Tournaments"
-          description="Explore active and upcoming BGMI and Free Fire tournaments. Review prize pools, format rules, and qualification stages."
+          description="Explore active and upcoming BGMI and Free Fire tournaments. Review prize pools, format rules, and qualification stages. Paid-entry registration and coin purchases are currently unavailable."
         />
         <Suspense fallback={<TournamentSkeleton />}>
           <TournamentListing initialTournaments={tournaments} initialError={error} />

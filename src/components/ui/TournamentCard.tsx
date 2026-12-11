@@ -30,8 +30,8 @@ export function TournamentCard({ tournament }: TournamentCardProps) {
       })
     : "TBA";
 
-  const entryFeeDisplay =
-    tournament.entryFee === 0 ? "FREE" : formatCurrencyINR(tournament.entryFee);
+  const registrationDisplay =
+    tournament.entryFee === 0 ? "Free event" : "Paid entry unavailable";
 
   return (
     <article
@@ -102,7 +102,7 @@ export function TournamentCard({ tournament }: TournamentCardProps) {
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5">
-        {/* Prize & Entry Fee */}
+        {/* Prize & Registration */}
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#26262c] pb-4">
           <div>
             <p className="flex items-center gap-1 text-xs font-medium uppercase tracking-[0.1em] text-[#a1a1aa]">
@@ -114,8 +114,8 @@ export function TournamentCard({ tournament }: TournamentCardProps) {
             </p>
           </div>
           <div className="pb-1 text-right">
-            <p className="text-xs text-[#71717a]">Entry Fee</p>
-            <p className="mt-1 text-base font-semibold text-white">{entryFeeDisplay}</p>
+            <p className="text-xs text-[#71717a]">Registration</p>
+            <p className="mt-1 text-base font-semibold text-white">{registrationDisplay}</p>
           </div>
         </div>
 

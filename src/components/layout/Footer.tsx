@@ -30,6 +30,7 @@ export function Footer() {
             <p className="mt-4 break-words text-xs leading-6 text-zinc-500">
               BattleNix is not affiliated with or endorsed by Krafton or Garena. BGMI and Free Fire belong to their owners.
             </p>
+            <p className="mt-3 text-xs font-semibold text-zinc-300">18+ only</p>
           </div>
 
           {([

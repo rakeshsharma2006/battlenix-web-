@@ -36,8 +36,8 @@ const features = [
   },
   {
     icon: <ShieldCheck className="h-5 w-5" />,
-    title: "Secure Payment Flow",
-    description: "Use the in-app payment flow when an event requires an entry fee.",
+    title: "Wallet & Past Transactions",
+    description: "Review existing balances, withdrawals, and help for past transactions. Coin purchases are currently unavailable.",
   },
   {
     icon: <Trophy className="h-5 w-5" />,

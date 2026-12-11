@@ -2,8 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { LegalCallout } from "@/components/legal/LegalCallout";
 
-// Draft content — must be reviewed by qualified legal counsel before launch.
-
 export const refundContent = {
   title: "Refund & Cancellation Policy",
   description:
@@ -13,7 +11,7 @@ export const refundContent = {
       id: "successful-registration",
       title: "1. Successful Registration",
       content: (
-        <p>For a completed registration, refer to the refund information shown for the event and in the app before payment. If the applicable terms are unclear, contact support before taking further action.</p>
+        <p>Paid-entry registration is currently unavailable. This policy continues to apply to eligible transactions made before it was disabled.</p>
       ),
     },
     {
@@ -21,7 +19,7 @@ export const refundContent = {
       title: "2. Failed Payment",
       content: (
         <>
-          <p>Check the payment and registration status shown in the app. If the status is unclear or does not match your payment record, contact support with the transaction reference.</p>
+          <p>If payment was completed but registration failed, BattleNix will issue a full refund to the original payment method. Contact support with the transaction reference so the payment can be matched to the registration.</p>
         </>
       ),
     },
@@ -30,7 +28,7 @@ export const refundContent = {
       title: "3. Duplicate Payment",
       content: (
         <>
-          <p>If you believe you made a duplicate payment, contact support with the transaction references so the records can be reviewed.</p>
+          <p>Duplicate payments will be refunded in full to the original payment method. Contact support with both transaction references.</p>
         </>
       ),
     },
@@ -39,7 +37,7 @@ export const refundContent = {
       title: "4. Tournament Cancellation",
       content: (
         <>
-          <p>For a cancelled event, review the event notice and the payment information shown in the app. Contact support if you need clarification about a specific transaction.</p>
+          <p>If a paid match is cancelled, BattleNix will issue a full refund of the entry fee to the original payment method.</p>
         </>
       ),
     },
@@ -48,7 +46,7 @@ export const refundContent = {
       title: "5. Match Cancellation",
       content: (
         <>
-          <p>For a cancelled or disrupted match, follow the event notice in the app and contact support if you need help understanding how the change affects your registration.</p>
+          <p>If a paid match is cancelled, BattleNix will issue a full refund of the entry fee to the original payment method. For other match disruptions, follow the event notice and contact support.</p>
         </>
       ),
     },
@@ -75,7 +73,7 @@ export const refundContent = {
       title: "8. Payment Reversal",
       content: (
         <>
-          <p>For a payment reversal, check the status shown by the payment provider and in the app. No processing timeline is stated on this page.</p>
+          <p>Eligible refunds are returned to the original payment method within 7 working days.</p>
         </>
       ),
     },
@@ -93,7 +91,7 @@ export const refundContent = {
       title: "10. Refund Processing",
       content: (
         <>
-          <p>Any refund review and processing depend on the relevant event terms, payment status, and provider flow. This policy does not promise a processing timeline.</p>
+          <p>Approved refunds are returned to the original payment method within 7 working days.</p>
         </>
       ),
     },
@@ -102,7 +100,7 @@ export const refundContent = {
       title: "11. Non-Refundable Cases",
       content: (
         <>
-          <p>Whether a payment is refundable depends on the terms for the relevant event and transaction. Review those terms in the app; this page does not add a universal list of non-refundable cases.</p>
+          <p>A transaction is non-refundable only where that condition was clearly stated before payment and is permitted by applicable law. Nothing in this policy limits rights that cannot be excluded under law.</p>
         </>
       ),
     },

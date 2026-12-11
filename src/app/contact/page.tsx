@@ -8,6 +8,7 @@ import { CONTACT } from "@/lib/constants";
 import { createPageMetadata } from "@/lib/metadata";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { RevealGroup } from "@/components/motion/RevealGroup";
+import { LastUpdated } from "@/components/legal/LastUpdated";
 
 export const metadata = createPageMetadata({
   title: "BattleNix Contact",
@@ -47,12 +48,23 @@ export default function ContactPage() {
     <section className="py-12 sm:py-16">
       <Container>
         <PageHeader eyebrow="Support" title="Get in touch" description="Find the available BattleNix support channels and what to include with a request." />
+        <LastUpdated date={SITE_CONFIG.legalLastUpdated} />
         <section className="mt-8 flex items-start gap-3 border-y border-[#26262c] py-5" aria-labelledby="location-heading">
           <MapPin aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-[#e5484d]" />
           <div>
             <h2 id="location-heading" className="font-display text-lg font-semibold text-white">Our Location</h2>
             <p className="mt-1 text-sm text-[#a1a1aa]">{SITE_CONFIG.publicLocation}</p>
           </div>
+        </section>
+        <section className="mt-8 rounded-xl border border-[#26262c] bg-[#131316] p-5" aria-labelledby="grievance-heading">
+          <h2 id="grievance-heading" className="font-display text-lg font-semibold text-white">Grievance Officer</h2>
+          <dl className="mt-3 space-y-2 text-sm text-[#a1a1aa]">
+            <div><dt className="inline font-semibold text-white">Name: </dt><dd className="inline">Arjun</dd></div>
+            <div><dt className="inline font-semibold text-white">Email: </dt><dd className="inline"><a className="underline underline-offset-4" href="mailto:battlenix2025@gmail.com">battlenix2025@gmail.com</a></dd></div>
+            <div><dt className="inline font-semibold text-white">Phone: </dt><dd className="inline"><a className="underline underline-offset-4" href="tel:+916387452159">+91 63874 52159</a></dd></div>
+            <div><dt className="inline font-semibold text-white">Address: </dt><dd className="inline">Tirwa Khas, Kannauj, Uttar Pradesh 209732, India</dd></div>
+          </dl>
+          <p className="mt-3 text-sm leading-6 text-[#a1a1aa]">We acknowledge grievances within 48 hours and aim to resolve them within 15 days.</p>
         </section>
         <section className="mt-8" aria-labelledby="support-topics-heading">
           <h2 id="support-topics-heading" className="font-display text-xl font-semibold text-white">How can we help?</h2>

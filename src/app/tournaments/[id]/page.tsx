@@ -5,7 +5,6 @@ import {
   CalendarDays,
   Users,
   Trophy,
-  Coins,
   ChevronRight,
   ShieldCheck,
   Smartphone,
@@ -46,7 +45,7 @@ export async function generateMetadata({ params }: TournamentPageProps): Promise
   const title = `${tournament.title} | BattleNix`;
   const description =
     tournament.description?.trim() ||
-    `Join ${tournament.title}, a competitive ${gameLabel} ${tournament.mode} esports tournament on BattleNix. Prize pool: ${formatCurrencyINR(tournament.prizePool)}.`;
+    `View ${tournament.title}, a ${gameLabel} ${tournament.mode} esports tournament on BattleNix. Prize pool: ${formatCurrencyINR(tournament.prizePool)}. Paid-entry registration is currently unavailable.`;
 
   const canonicalUrl = `${SITE_URL}/tournaments/${tournament.id}`;
   const bannerImage = tournament.banner || `${SITE_URL}/opengraph-image`;
@@ -121,8 +120,8 @@ export default async function TournamentDetailPage({ params }: TournamentPagePro
   const statusInfo = getStatusDisplay(tournament.status);
   const canonicalUrl = `${SITE_URL}/tournaments/${tournament.id}`;
 
-  const entryFeeDisplay =
-    tournament.entryFee === 0 ? "FREE" : formatCurrencyINR(tournament.entryFee);
+  const registrationDisplay =
+    tournament.entryFee === 0 ? "Free event" : "Paid entry unavailable";
 
   const teamProgress =
     tournament.maxTeams > 0
@@ -231,10 +230,10 @@ export default async function TournamentDetailPage({ params }: TournamentPagePro
 
               <div>
                 <span className="flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-[#a1a1aa]">
-                  <Coins className="h-3.5 w-3.5 text-zinc-400" /> Entry Fee
+                  <Users className="h-3.5 w-3.5 text-zinc-400" /> Registration
                 </span>
                 <p className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
-                  {entryFeeDisplay}
+                  {registrationDisplay}
                 </p>
               </div>
 
@@ -267,7 +266,7 @@ export default async function TournamentDetailPage({ params }: TournamentPagePro
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#e5484d] bg-[#e5484d] px-6 text-sm font-bold text-white shadow-[0_4px_20px_rgba(229,72,77,0.3)] transition-all hover:bg-[#d03d42] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5484d]"
               >
                 <Smartphone className="h-4 w-4" />
-                <span>REGISTER IN APP</span>
+                <span>VIEW IN APP</span>
               </a>
 
               <ShareTournamentButton
@@ -275,6 +274,7 @@ export default async function TournamentDetailPage({ params }: TournamentPagePro
                 title={`${tournament.title} on BattleNix`}
                 text={`Compete in ${tournament.title} on BattleNix! Prize pool: ${formatCurrencyINR(tournament.prizePool)}`}
               />
+              <p className="w-full text-xs font-semibold text-zinc-300">18+ only</p>
             </div>
           </div>
         </div>
@@ -532,7 +532,7 @@ export default async function TournamentDetailPage({ params }: TournamentPagePro
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e5484d]/20 font-bold text-[#e5484d]">
                     3
                   </span>
-                  <span>Confirm registration in the app before the deadline.</span>
+                  <span>For free events, confirm registration in the app before the deadline. Paid-entry registration is currently unavailable.</span>
                 </li>
               </ol>
 
@@ -545,8 +545,9 @@ export default async function TournamentDetailPage({ params }: TournamentPagePro
                   className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#e5484d] bg-[#e5484d] px-4 text-sm font-bold text-white shadow-[0_4px_16px_rgba(229,72,77,0.25)] transition-all hover:bg-[#d03d42] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5484d]"
                 >
                   <Smartphone className="h-4 w-4" />
-                  <span>PLAY IN APP</span>
+                  <span>OPEN IN APP</span>
                 </a>
+                <p className="mt-2 text-center text-xs font-semibold text-zinc-300">18+ only</p>
               </div>
             </div>
           </div>

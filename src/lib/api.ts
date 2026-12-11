@@ -8,7 +8,7 @@ import type {
   PublicTournamentMatchSummary,
 } from "./tournaments";
 
-const DEFAULT_API_URL = "https://battlenix-backend-production.up.railway.app";
+const DEFAULT_API_URL = "https://api.battlenix.in";
 
 export function getApiBaseUrl(): string {
   const url = process.env.NEXT_PUBLIC_API_URL?.trim() || DEFAULT_API_URL;
@@ -344,4 +344,3 @@ export async function fetchPublicInviteDetails(
     };
   }
 }
-

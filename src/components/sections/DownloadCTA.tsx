@@ -20,6 +20,7 @@ export function DownloadCTA() {
             <Button href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="gap-2">
               <FaGooglePlay aria-hidden="true" className="play-icon h-4 w-4" /> Download BattleNix
             </Button>
+            <p className="mt-2 text-xs font-semibold text-zinc-300">18+ only</p>
           </div>
         </Reveal>
       </Container>

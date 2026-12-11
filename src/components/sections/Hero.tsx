@@ -36,6 +36,7 @@ export function Hero() {
                 </Button>
               </Reveal>
             </div>
+            <p className="mt-2 text-xs font-semibold text-zinc-300">18+ only</p>
 
           </div>
 
